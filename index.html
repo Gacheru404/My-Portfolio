@@ -1,0 +1,1068 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Wathuchi Gacheru — Software Developer & Application Security Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #0b0f1a;
+    --bg3: #111827;
+    --accent: #00f5c4;
+    --accent2: #0066ff;
+    --accent3: #7c3aed;
+    --text: #f0f4ff;
+    --muted: #8892a4;
+    --border: rgba(0,245,196,0.12);
+    --border2: rgba(255,255,255,0.06);
+    --card: rgba(255,255,255,0.03);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* GRID LINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border2);
+    background: rgba(5,8,16,0.85);
+    backdrop-filter: blur(20px);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 1.5rem;
+  }
+
+  .name-line { display: block; }
+
+  .name-accent {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,245,196,0.5);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-desc strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--accent);
+    color: #050810;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-primary:hover {
+    background: #00e0b0;
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+
+  .btn-ghost:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 48px;
+    height: 1px;
+    background: var(--muted);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    animation: slide 2s infinite;
+  }
+
+  @keyframes slide {
+    to { left: 100%; }
+  }
+
+  /* GLOW ORB */
+  .glow-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,245,196,0.06) 0%, transparent 70%);
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .glow-orb2 {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,102,255,0.05) 0%, transparent 70%);
+    right: 200px;
+    bottom: 0;
+    pointer-events: none;
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+    font-size: 1rem;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-text p em {
+    color: var(--accent);
+    font-style: normal;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.9em;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+  }
+
+  .stat-item {
+    background: var(--bg2);
+    padding: 1.75rem;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 2.5rem;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* SKILLS */
+  .skills-section { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { border-color: var(--border); }
+
+  .skill-card-icon {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    opacity: 0.7;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    padding: 0.3rem 0.75rem;
+    background: rgba(0,245,196,0.07);
+    color: var(--accent);
+    border: 1px solid rgba(0,245,196,0.15);
+    letter-spacing: 0.05em;
+  }
+
+  .tag.learning {
+    background: rgba(0,102,255,0.07);
+    color: #60a5fa;
+    border-color: rgba(0,102,255,0.15);
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border2);
+  }
+
+  .exp-item:first-of-type { border-top: 1px solid var(--border2); }
+
+  .exp-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-top: 0.3rem;
+  }
+
+  .exp-year {
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .exp-company {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .exp-content p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .exp-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-bottom: 1px solid rgba(0,245,196,0.3);
+    padding-bottom: 1px;
+    transition: border-color 0.2s;
+  }
+
+  .exp-link:hover { border-color: var(--accent); }
+
+  /* PROJECTS */
+  .projects-section { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    padding: 2rem;
+    transition: all 0.25s;
+    position: relative;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,245,196,0.2);
+    transform: translateY(-2px);
+  }
+
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 4rem;
+    color: rgba(0,245,196,0.06);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  .project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .project-card p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.2rem 0.6rem;
+    color: var(--muted);
+    border: 1px solid var(--border2);
+    letter-spacing: 0.05em;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    padding: 2rem;
+    position: relative;
+  }
+
+  .edu-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    background: rgba(0,245,196,0.08);
+    border: 1px solid rgba(0,245,196,0.15);
+    padding: 0.25rem 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .edu-badge.active {
+    color: #60a5fa;
+    background: rgba(0,102,255,0.08);
+    border-color: rgba(0,102,255,0.15);
+  }
+
+  .edu-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-inst {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(0,245,196,0.5);
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--bg3);
+    text-align: center;
+  }
+
+  .contact-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-section h2 { margin-bottom: 1rem; }
+
+  .contact-section p {
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-size: 1rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.25rem 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    text-decoration: none;
+    transition: all 0.2s;
+    min-width: 160px;
+  }
+
+  .contact-item:hover {
+    border-color: rgba(0,245,196,0.25);
+    background: rgba(0,245,196,0.04);
+  }
+
+  .contact-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .contact-item-value {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent);
+  }
+
+  /* FOOTER */
+  footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border2);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  .footer-status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 0;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.7s forwards;
+  }
+
+  .fade-in:nth-child(2) { animation-delay: 0.1s; }
+  .fade-in:nth-child(3) { animation-delay: 0.2s; }
+  .fade-in:nth-child(4) { animation-delay: 0.3s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.75rem; text-align: center; }
+    .scroll-hint { left: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><em>David Wathuchi Gacheru</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="glow-orb"></div>
+  <div class="glow-orb2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag fade-in">Hello World!, Pleasure to see you here. My name is</div>
+    <h1 class="fade-in">
+      <span class="name-line">David</span>
+      <span class="name-line name-accent">Wathuchi</span>
+      <span class="name-line">Gacheru</span>
+    </h1>
+    <p class="hero-desc fade-in">
+      And I'm just a young, curious techie on a mission to build cool stuff and make the internet a safer place.  
+      <br><br> 
+      <div class="hero-tag fade-in">More about me, ...</div>    
+      <br><br> 
+      I'm a Computer Science student at <strong>Kenyatta University</strong> building towards a career in <strong>Application Security</strong>. I am currently re-learning and mastering how to build websites and mobile applications that work — and I'm also studying how to make them unbreakable.
+      <br><br>
+      Based in <em>Nairobi, Kenya</em>, currently focusing deep into the nitty gritty of <em>full-stack software development</em> and <em>cybersecurity, particularly Web Application Security, Mobile Security and Bug Bounty Hunting at the moment, and maybe additional interest in Cloud Security, Network Security, IoT and Connectivity Security, Security Operations, Threat Intelligence, Cryptography and Reverse Engineering later on. </em>
+    </p>
+    <br><br>
+
+    <div class="hero-cta fade-in">
+      <a href="#projects" class="btn-primary">View my work ↓</a>
+      <a href="#contact" class="btn-ghost">Get in touch</a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <h2>I try to think about problems in the society and try to solve them using the tech skills I am acquiring everyday</h2>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I am a first-year Computer Science student with real-world experience delivering a clients project. I built and deployed a complete e-commerce website for <strong>Kazana Glasses and CNC Services</strong> — handling front-end development, hosting, and deployment.
+      </p>
+      <p>
+        I am also highly interested in learning about AI, and the effects of its rapid growth that have changed the recent years of Tech by storm.
+        The latest fascinating thing I have been learning about AI is how it can be used in cybersecurity, both for defense and offense. I am particularly interested in how AI can be used to automate vulnerability discovery and exploitation, as well as how it can be used to enhance security monitoring and incident response.
+        An example of an AI model that has really fascinated me is Mythos by Anthropic — a large language model that can be used for a variety of cybersecurity tasks, including vulnerability discovery, penetration testing, and incident response. I am excited to see how AI will continue to evolve and impact the field of cybersecurity in the coming years.
+      </p>
+      <p>
+        Alongside my degree at KU, I am currently enrolled in <strong>Cybersecurity</strong> and <strong>Full-Stack Software Development</strong> programmes — building the skills to become an <em>Application Security Engineer</em>.
+      </p>
+      <p>
+        When I am not studying or building, I'm thinking about how I can work on becoming 1% better every day.
+      </p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Real client delivered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Active programmes</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Problems left to solve</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label">What I know, and I am still learning about everyday</div>
+  <h2>Skills &amp;<br>technologies.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">01 — Frontend</div>
+      <h3>Web Development</h3>
+      <div class="skill-tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag learning">JavaScript</span>
+        <span class="tag learning">Bootstrap</span>
+        <span class="tag learning">Responsive Design</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">02 — Backend</div>
+      <h3>Server &amp; Data</h3>
+      <div class="skill-tags">
+        <span class="tag learning">Python</span>
+        <span class="tag learning">Django</span>
+        <span class="tag learning">Node.js</span>
+        <span class="tag learning">TypeScript</span>
+        <span class="tag learning">SQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">03 — Security</div>
+      <h3>Cybersecurity</h3>
+      <div class="skill-tags">
+        <span class="tag learning">Web App Security</span>
+        <span class="tag learning">Mobile App Security</span>
+        <span class="tag learning">HTTP/HTTPS</span>
+        <span class="tag learning">DNS</span>
+        <span class="tag learning">Linux</span>
+        <span class="tag learning">OWASP Top 10</span>
+        <span class="tag learning">TryHackMe</span>
+        <span class="tag learning">Portswigger</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">04 — Tooling</div>
+      <h3>Dev Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag learning">Deployment</span>
+        <span class="tag">Web Hosting</span>
+        <span class="tag learning">Kotlin</span>
+      </div>
+    </div>
+  </div>
+
+  <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);margin-top:1.5rem;letter-spacing:0.05em;">
+    <span style="color:var(--accent);">■</span> Currently solid &nbsp;&nbsp;
+    <span style="color:#60a5fa;">■</span> Actively learning
+  </p>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work</div>
+  <h2>Experience.</h2>
+
+  <div class="exp-item">
+    <div class="exp-meta">
+      <span class="exp-year">2024</span>
+      Nairobi, Kenya<br>
+      Project-based
+    </div>
+    <div class="exp-content">
+      <h3>Junior Web Developer</h3>
+      <div class="exp-company">Kazana Glasses and CNC Services — Gikomba</div>
+      <p>
+        Built and deployed a complete client business website from scratch. Responsible for all front-end development including responsive layouts, product showcase, and customer contact functionality.
+      </p>
+      <p>
+        Collaborated with a senior mentor on backend integration. Handled domain setup, hosting configuration, and full deployment independently.
+      </p>
+      <a href="https://kazanaglassesandcnc.shop/" target="_blank" class="exp-link">
+        kazanaglassesandcnc.shop ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="projects-section">
+  <div class="section-label">Work</div>
+  <h2>Projects.</h2>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <h3>Kazana Glasses &amp; CNC Services — Client Website</h3>
+      <p>
+        A fully responsive business website for a Nairobi-based glasses and CNC machining company. Built to showcase products, establish online presence, and provide customer contact functionality. Live in production.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">HTML</span>
+        <span class="stack-tag">CSS</span>
+        <span class="stack-tag">JavaScript</span>
+        <span class="stack-tag">Deployment</span>
+        <span class="stack-tag">Web Hosting</span>
+      </div>
+      <a href="https://kazanaglassesandcnc.shop/" target="_blank" class="exp-link">
+        View live site ↗
+      </a>
+    </div>
+
+    <!-- <div class="project-card">
+      <div class="project-num">02</div>
+      <h3>Django Login &amp; Signup System</h3>
+      <p>
+        A full authentication system built in Django from scratch — signup, login, logout, protected dashboard, and session management. Built to understand every line of code rather than relying on frameworks blindly.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Django</span>
+        <span class="stack-tag">HTML/CSS</span>
+        <span class="stack-tag">SQLite</span>
+      </div>
+      <a href="https://github.com/Gacheru404" target="_blank" class="exp-link">
+        View on GitHub ↗
+      </a>
+    </div>  -->
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Learning</div>
+  <h2>Education.</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <span class="edu-badge active">Active — 2025 to Present</span>
+      <h3>Bachelor of Science in Computer Science</h3>
+      <div class="edu-inst">Kenyatta University</div>
+      <div class="edu-period">Sep 2025 — Present</div>
+    </div>
+
+    <div class="edu-card">
+      <span class="edu-badge active">Active — 2025 to Present</span>
+      <h3>Cybersecurity Course</h3>
+      <div class="edu-inst">Moringa School</div>
+      <div class="edu-period">Nov 2025 — Present</div>
+    </div>
+
+    <div class="edu-card">
+      <span class="edu-badge">Completed — 2025</span>
+      <h3>Full-Stack Software Development (MIT)</h3>
+      <div class="edu-inst">eMobilis Mobile Technology Training Institute</div>
+      <div class="edu-period">Jan 2025 — May 2025</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center;">Contact</div>
+    <h2>Let's work<br>together.</h2>
+    <p>
+      Open to freelance web development projects, collaborations, and conversations about cybersecurity, startups, or ideas that matter.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:davidgacheru07@gmail.com" class="contact-item">
+        <span class="contact-item-label">Email</span>
+        <span class="contact-item-value">davidgacheru07@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/david-wathuchi-376a64359/" target="_blank" class="contact-item">
+        <span class="contact-item-label">LinkedIn</span>
+        <span class="contact-item-value">david-wathuchi</span>
+      </a>
+      <a href="https://github.com/Gacheru404" target="_blank" class="contact-item">
+        <span class="contact-item-label">GitHub</span>
+        <span class="contact-item-value">Gacheru404</span>
+      </a>
+      <a href="tel:+254718378635" class="contact-item">
+        <span class="contact-item-label">Phone</span>
+        <span class="contact-item-value">+254 718 378 635</span>
+      </a>
+    </div>
+
+    <a href="mailto:davidgacheru07@gmail.com" class="btn-primary" style="margin:0 auto;display:inline-flex;">
+      Send me a message ↗
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script> Gacheru David Wathuchi — Nairobi, Kenya. All Rights Reserved.</p>
+
+  <div class="footer-status">
+    <div class="status-dot"></div>
+    Available for freelance work
+  </div>
+</footer>
+
+</body>
+</html>
